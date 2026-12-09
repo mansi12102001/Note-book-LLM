@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mini NotebookLM</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">◆</span> Mini NotebookLM</div>
+    <div class="notebook-picker">
+      <select id="notebookSelect" aria-label="Notebook"></select>
+      <button id="newNotebookBtn" class="btn">+ New notebook</button>
+      <button id="renameNotebookBtn" class="btn ghost" title="Rename notebook">Rename</button>
+      <button id="deleteNotebookBtn" class="btn ghost danger" title="Delete notebook">Delete</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Sources -->
+    <section class="panel sources">
+      <div class="panel-head">
+        <h2>Sources</h2>
+        <button id="addSourceBtn" class="btn primary small">+ Add</button>
+      </div>
+      <label class="select-all"><input type="checkbox" id="selectAll" checked /> Use all sources</label>
+      <ul id="sourceList" class="source-list"></ul>
+      <p id="sourcesEmpty" class="empty">No sources yet. Add a PDF, text file, web page or pasted notes.</p>
+    </section>
+
+    <!-- Chat -->
+    <section class="panel chat">
+      <div class="panel-head">
+        <h2>Chat</h2>
+        <button id="clearChatBtn" class="btn ghost small">Clear</button>
+      </div>
+      <div id="messages" class="messages">
+        <div id="chatEmpty" class="chat-empty">
+          <div class="logo big">◆</div>
+          <p>Add sources, then ask anything about them.<br />Answers cite the passages they came from.</p>
+        </div>
+      </div>
+      <form id="chatForm" class="composer">
+        <textarea id="chatInput" rows="1" placeholder="Ask about your sources…" required></textarea>
+        <button class="btn primary" id="sendBtn" type="submit">Send</button>
+      </form>
+    </section>
+
+    <!-- Guide -->
+    <section class="panel guide">
+      <div class="panel-head">
+        <h2>Notebook guide</h2>
+        <button id="guideBtn" class="btn small">Generate</button>
+      </div>
+      <div id="guideBody" class="guide-body">
+        <p class="empty">Generate a summary, key topics and suggested questions from your sources.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add source dialog -->
+  <dialog id="sourceDialog">
+    <form id="sourceForm" method="dialog">
+      <h3>Add a source</h3>
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab active" data-tab="file">Upload</button>
+        <button type="button" class="tab" data-tab="url">Website</button>
+        <button type="button" class="tab" data-tab="text">Paste text</button>
+      </div>
+      <div class="tab-pane" data-pane="file">
+        <label class="drop">
+          <input type="file" id="fileInput" accept=".pdf,.txt,.md,.markdown,.csv,.json" />
+          <span id="fileLabel">Choose a PDF, TXT, MD, CSV or JSON file</span>
+        </label>
+      </div>
+      <div class="tab-pane hidden" data-pane="url">
+        <input type="url" id="urlInput" placeholder="https://example.com/article" />
+      </div>
+      <div class="tab-pane hidden" data-pane="text">
+        <input type="text" id="textTitle" placeholder="Title (optional)" />
+        <textarea id="textInput" rows="8" placeholder="Paste your notes here…"></textarea>
+      </div>
+      <p id="sourceError" class="error hidden"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" id="cancelSource">Cancel</button>
+        <button type="submit" class="btn primary" id="submitSource">Add source</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Viewer for a source or a cited passage -->
+  <dialog id="viewDialog">
+    <div class="view-head">
+      <h3 id="viewTitle"></h3>
+      <button class="btn ghost small" id="closeView">Close</button>
+    </div>
+    <pre id="viewBody"></pre>
+  </dialog>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js" type="module"></script>
+</body>
+</html>

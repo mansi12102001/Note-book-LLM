@@ -1,0 +1,30 @@
+{
+  "name": "mini-notebook-llm",
+  "version": "1.0.0",
+  "description": "A mini NotebookLM clone: upload sources and chat with them using RAG and cited answers.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "keywords": [
+    "notebooklm",
+    "rag",
+    "openai",
+    "embeddings",
+    "express"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
+    "openai": "^7.71.0",
+    "unpdf": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
